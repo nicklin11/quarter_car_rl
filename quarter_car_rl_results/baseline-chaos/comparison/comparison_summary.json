@@ -1,0 +1,133 @@
+{
+  "scenario": {
+    "name": "baseline-chaos",
+    "description": "Default chaotic quarter-car benchmark",
+    "params": {
+      "alpha": 2.33,
+      "beta0": 10.0,
+      "zeta": 0.155,
+      "gamma": 0.113,
+      "d0": 0.025,
+      "omega": 7.0
+    },
+    "initial_state": [
+      -0.11299999803304672,
+      -0.01614978536963463,
+      0.0,
+      0.0
+    ],
+    "dt": 0.01,
+    "max_episode_steps": 2000,
+    "control_limit": 1.0
+  },
+  "baseline": {
+    "scenario": {
+      "name": "baseline-chaos",
+      "description": "Default chaotic quarter-car benchmark",
+      "params": {
+        "alpha": 2.33,
+        "beta0": 10.0,
+        "zeta": 0.155,
+        "gamma": 0.113,
+        "d0": 0.025,
+        "omega": 7.0
+      },
+      "initial_state": [
+        -0.11299999803304672,
+        -0.01614978536963463,
+        0.0,
+        0.0
+      ],
+      "dt": 0.01,
+      "max_episode_steps": 2000,
+      "control_limit": 1.0
+    },
+    "mode": "baseline",
+    "metrics": {
+      "displacement_rms": 0.09634593715053508,
+      "velocity_rms": 0.02712436519225796,
+      "displacement_peak": 0.11299999803304672,
+      "control_rms": 0.0,
+      "control_effort": 0.0,
+      "oscillation_score": 0.13815811925492574,
+      "finite": true
+    },
+    "states_path": "quarter_car_rl/quarter_car_rl_results/baseline-chaos/comparison/baseline_states.npy",
+    "actions_path": "quarter_car_rl/quarter_car_rl_results/baseline-chaos/comparison/baseline_actions.npy",
+    "plot_path": "quarter_car_rl/quarter_car_rl_results/baseline-chaos/comparison/baseline_phase_portrait.png",
+    "metadata": {
+      "duration_seconds": 0.02892520399473142
+    }
+  },
+  "controlled": {
+    "scenario": {
+      "name": "baseline-chaos",
+      "description": "Default chaotic quarter-car benchmark",
+      "params": {
+        "alpha": 2.33,
+        "beta0": 10.0,
+        "zeta": 0.155,
+        "gamma": 0.113,
+        "d0": 0.025,
+        "omega": 7.0
+      },
+      "initial_state": [
+        -0.11299999803304672,
+        -0.01614978536963463,
+        0.0,
+        0.0
+      ],
+      "dt": 0.01,
+      "max_episode_steps": 2000,
+      "control_limit": 1.0
+    },
+    "mode": "controlled",
+    "metrics": {
+      "displacement_rms": 0.11340877957005993,
+      "velocity_rms": 0.00119899410413423,
+      "displacement_peak": 0.11392253637313843,
+      "control_rms": 0.05486776768259934,
+      "control_effort": 0.006020943860943387,
+      "oscillation_score": 0.14248891071541164,
+      "finite": true
+    },
+    "states_path": "quarter_car_rl/quarter_car_rl_results/baseline-chaos/comparison/controlled_states.npy",
+    "actions_path": "quarter_car_rl/quarter_car_rl_results/baseline-chaos/comparison/controlled_actions.npy",
+    "plot_path": "quarter_car_rl/quarter_car_rl_results/baseline-chaos/comparison/controlled_phase_portrait.png",
+    "metadata": {
+      "duration_seconds": 0.0648864630056778,
+      "deterministic": true
+    }
+  },
+  "quality_results": {
+    "oscillation_reduction": {
+      "name": "oscillation_reduction",
+      "threshold": 0.05,
+      "actual": -0.03134663010644229,
+      "passed": false,
+      "details": "Controlled oscillation score improved relative to baseline."
+    },
+    "control_effort": {
+      "name": "control_effort",
+      "threshold": 25.0,
+      "actual": 0.006020943860943387,
+      "passed": true,
+      "details": "Control effort stayed within the configured bound."
+    },
+    "finite_state": {
+      "name": "finite_state",
+      "threshold": null,
+      "actual": true,
+      "passed": true,
+      "details": "All recorded values remained finite."
+    },
+    "repeatability": {
+      "name": "repeatability",
+      "threshold": null,
+      "actual": false,
+      "passed": false,
+      "details": "Repeated runs produced consistent pass/fail conclusions."
+    }
+  },
+  "conclusion": "Controlled run did not improve the oscillation score."
+}

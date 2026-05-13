@@ -1,0 +1,20 @@
+{
+  "artifacts": [
+    {
+      "name": "baseline_summary",
+      "path": "quarter_car_rl/quarter_car_rl_results/baseline-chaos/comparison/baseline_states.npy"
+    },
+    {
+      "name": "controlled_summary",
+      "path": "quarter_car_rl/quarter_car_rl_results/baseline-chaos/comparison/controlled_states.npy"
+    },
+    {
+      "name": "comparison_summary",
+      "path": "quarter_car_rl/quarter_car_rl_results/baseline-chaos/comparison/comparison_summary.json"
+    },
+    {
+      "name": "comparison_plot",
+      "path": "quarter_car_rl/quarter_car_rl_results/baseline-chaos/comparison/comparison_phase_portrait.png"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "scenario": {
+    "name": "baseline-chaos",
+    "description": "Default chaotic quarter-car benchmark",
+    "params": {
+      "alpha": 2.33,
+      "beta0": 10.0,
+      "zeta": 0.155,
+      "gamma": 0.113,
+      "d0": 0.025,
+      "omega": 7.0
+    },
+    "initial_state": [
+      -0.11299999803304672,
+      -0.01614978536963463,
+      0.0,
+      0.0
+    ],
+    "dt": 0.01,
+    "max_episode_steps": 2000,
+    "control_limit": 1.0
+  },
+  "mode": "baseline",
+  "metrics": {
+    "displacement_rms": 0.09634593715053508,
+    "velocity_rms": 0.02712436519225796,
+    "displacement_peak": 0.11299999803304672,
+    "control_rms": 0.0,
+    "control_effort": 0.0,
+    "oscillation_score": 0.13815811925492574,
+    "finite": true
+  },
+  "states_path": "quarter_car_rl/quarter_car_rl_results/baseline-chaos/comparison/baseline_states.npy",
+  "actions_path": "quarter_car_rl/quarter_car_rl_results/baseline-chaos/comparison/baseline_actions.npy",
+  "plot_path": "quarter_car_rl/quarter_car_rl_results/baseline-chaos/comparison/baseline_phase_portrait.png",
+  "metadata": {
+    "duration_seconds": 0.02892520399473142
+  }
+}
