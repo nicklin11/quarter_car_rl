@@ -32,17 +32,20 @@ class Scenario:
 SCENARIOS: dict[str, Scenario] = {
     "baseline-chaos": Scenario(
         name="baseline-chaos",
-        description="Default chaotic quarter-car benchmark",
+        description="Chaotic quarter-car benchmark (high amplitude road excitation, low damping)",
+        initial_state=[-0.02, 0.0, 0.3, 0.0],
     ),
     "gentle-perturbation": Scenario(
         name="gentle-perturbation",
-        description="Lower disturbance benchmark for repeatability checks",
-        params={"d0": 0.015, "omega": 5.5},
+        description="Mild excitation benchmark, out-of-distribution mild",
+        params={"d0": 0.04, "omega": 5.5},
+        initial_state=[-0.02, 0.0, 0.3, 0.0],
     ),
     "strong-perturbation": Scenario(
         name="strong-perturbation",
-        description="Higher disturbance benchmark for robustness checks",
-        params={"d0": 0.035, "omega": 8.0},
+        description="Strong excitation benchmark, out-of-distribution hard",
+        params={"d0": 0.10, "omega": 8.0},
+        initial_state=[-0.02, 0.0, 0.3, 0.0],
     ),
 }
 

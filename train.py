@@ -25,13 +25,18 @@ from quarter_car_rl.scenarios import get_scenario, scenario_to_dict
 from quarter_car_rl.visualize import plot_phase_portraits
 
 
-def make_env(scenario):
+def make_env(scenario, k0: float = 0.0, k1: float = 1.0, k2: float = 0.01,
+             k_tire: float = 1.0):
     def _init():
         return Monitor(
             QuarterCarChaosEnv(
                 params=scenario.resolved_params(),
                 dt=scenario.dt,
                 max_episode_steps=scenario.max_episode_steps,
+                k0=k0,
+                k1=k1,
+                k2=k2,
+                k_tire=k_tire,
             )
         )
 
@@ -59,11 +64,17 @@ def main():
         default="quarter_car_rl_results/phase_portrait.png",
     )
     parser.add_argument("--show-plot", action="store_true")
+    parser.add_argument("--k0", type=float, default=0.0, help="Reward weight on body displacement z1^2")
+    parser.add_argument("--k1", type=float, default=1.0, help="Reward weight on body velocity v1^2")
+    parser.add_argument("--k2", type=float, default=0.01, help="Reward weight on control u^2")
+    parser.add_argument("--k-tire", dest="k_tire", type=float, default=1.0,
+                        help="Reward weight on tyre deflection (z2-z2*)^2 (road holding)")
     args = parser.parse_args()
 
     scenario = get_scenario(args.scenario)
     n_envs = 4
-    vec_env = SubprocVecEnv([make_env(scenario) for _ in range(n_envs)])
+    vec_env = SubprocVecEnv([make_env(scenario, k0=args.k0, k1=args.k1, k2=args.k2,
+                                       k_tire=args.k_tire) for _ in range(n_envs)])
     model = build_model(args.algo, vec_env)
     model.learn(total_timesteps=args.timesteps)
 
@@ -77,6 +88,9 @@ def main():
             "algorithm": args.algo,
             "timesteps": args.timesteps,
             "scenario": scenario_to_dict(scenario),
+            "reward_weights": {"k0": args.k0, "k1": args.k1, "k2": args.k2,
+                               "k_tire": args.k_tire},
+            "reward_form": "-(k0*(z1-z1*)^2 + k_tire*(z2-z2*)^2 + k1*v1^2 + k2*u^2)",
         },
     )
 
@@ -85,6 +99,9 @@ def main():
             params=scenario.resolved_params(),
             dt=scenario.dt,
             max_episode_steps=scenario.max_episode_steps,
+            k0=args.k0,
+            k1=args.k1,
+            k2=args.k2,
         )
         plot_path = plot_phase_portraits(
             model,

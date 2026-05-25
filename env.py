@@ -11,9 +11,9 @@ from scipy.integrate import solve_ivp
 DEFAULT_PARAMS: dict[str, float] = {
     "alpha": 2.33,
     "beta0": 10.0,
-    "zeta": 0.155,
+    "zeta": 0.05,
     "gamma": 0.113,
-    "d0": 0.025,
+    "d0": 0.06,
     "omega": 7.0,
 }
 
@@ -67,15 +67,22 @@ class QuarterCarChaosEnv(gym.Env):
         params: dict[str, float] | None = None,
         dt: float = 0.01,
         max_episode_steps: int = 2000,
+        k0: float = 0.0,
         k1: float = 1.0,
         k2: float = 0.01,
+        k_tire: float = 1.0,
     ) -> None:
         super().__init__()
         self.params = dict(DEFAULT_PARAMS if params is None else params)
         self.dt = float(dt)
         self.max_episode_steps = int(max_episode_steps)
+        self.k0 = float(k0)
         self.k1 = float(k1)
         self.k2 = float(k2)
+        self.k_tire = float(k_tire)
+        eq = static_equilibrium(self.params)
+        self._z1_star = float(eq[0])
+        self._z2_star = float(eq[1])
 
         self.observation_space = spaces.Box(
             low=np.full(4, -1e6, dtype=np.float32),
@@ -90,15 +97,17 @@ class QuarterCarChaosEnv(gym.Env):
 
         self.state = static_equilibrium(self.params).astype(np.float32)
         self._step_count = 0
+        self._t = 0.0
 
     def _integrate(self, u: float) -> np.ndarray:
         y0 = np.asarray(self.state, dtype=float)
+        t0 = self._t
         sol = solve_ivp(
             fun=lambda t, y: quarter_car_rhs(t, y, u=u, params=self.params),
-            t_span=(0.0, self.dt),
+            t_span=(t0, t0 + self.dt),
             y0=y0,
             method="RK45",
-            t_eval=[self.dt],
+            t_eval=[t0 + self.dt],
             rtol=1e-8,
             atol=1e-8,
             max_step=self.dt,
@@ -120,6 +129,7 @@ class QuarterCarChaosEnv(gym.Env):
             state = static_equilibrium(self.params)
         self.state = np.asarray(state, dtype=np.float32)
         self._step_count = 0
+        self._t = 0.0
         return self.state.copy(), {}
 
     def step(self, action: np.ndarray | float):
@@ -129,8 +139,14 @@ class QuarterCarChaosEnv(gym.Env):
         next_state = self._integrate(u)
         self.state = next_state
         self._step_count += 1
+        self._t += self.dt
 
-        reward = -(self.k1 * float(next_state[2] ** 2) + self.k2 * float(u**2))
+        reward = -(
+            self.k0 * float((next_state[0] - self._z1_star) ** 2)
+            + self.k_tire * float((next_state[1] - self._z2_star) ** 2)
+            + self.k1 * float(next_state[2] ** 2)
+            + self.k2 * float(u**2)
+        )
         terminated = bool(not np.all(np.isfinite(next_state)))
         truncated = self._step_count >= self.max_episode_steps
         info = {"u": u, "step_count": self._step_count}
